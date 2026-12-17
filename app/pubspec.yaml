@@ -1,0 +1,29 @@
+name: deviceotp
+description: DeviceOTP — one cross-platform, offline authenticator (phone + desktop).
+publish_to: none
+version: 2.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  deviceotp_core:
+    path: ../core
+  cupertino_icons: ^1.0.8
+  path_provider: ^2.1.4      # vault file location (all platforms)
+  file_selector: ^1.0.3      # import/export + image pick (all platforms)
+  qr_flutter: ^4.1.0         # render tokens / device ID as QR
+  image: ^4.3.0              # decode image bytes -> luminance for QR scan
+  zxing2: ^0.2.3             # pure-Dart QR decode (all platforms)
+  mobile_scanner: ^5.2.3     # live camera scan (mobile + macOS + web)
+  screen_capturer: ^0.2.3    # desktop screen-region capture for QR
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

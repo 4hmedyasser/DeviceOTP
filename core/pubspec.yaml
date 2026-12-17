@@ -1,0 +1,10 @@
+name: deviceotp_core
+description: Shared, platform-independent core for DeviceOTP (OTP, enrollment, AIS/UB, vault).
+version: 2.0.0
+publish_to: none
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+dependencies:
+  pointycastle: ^3.9.1
+dev_dependencies:
+  test: ^1.25.0
