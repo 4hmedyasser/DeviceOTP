@@ -14,6 +14,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   path_provider: ^2.1.4      # vault file location (all platforms)
   file_selector: ^1.0.3      # import/export + image pick (all platforms)
+  file_picker: ^8.1.6        # save dialog incl. Android SAF "Save to…" (user-visible location)
   qr_flutter: ^4.1.0         # render tokens / device ID as QR
   image: ^4.3.0              # decode image bytes -> luminance for QR scan
   zxing2: ^0.2.3             # pure-Dart QR decode (all platforms)
