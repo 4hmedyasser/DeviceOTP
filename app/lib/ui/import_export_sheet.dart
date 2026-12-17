@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: MIT
+import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
+import 'package:file_picker/file_picker.dart';
 import 'package:file_selector/file_selector.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'package:path_provider/path_provider.dart';
 import '../main.dart';
 import 'add_sheet.dart';
 
@@ -72,16 +75,28 @@ Future<void> showImportExportSheet(BuildContext context, void Function(String) t
 }
 
 Future<void> _save(String suggestedName, String content, void Function(String) toast) async {
-  String? path;
+  final bytes = Uint8List.fromList(utf8.encode(content));
+  String? result;
   try {
-    final loc = await getSaveLocation(suggestedName: suggestedName);
-    path = loc?.path;
-  } catch (_) {
-    path = null;
+    // On Android/iOS this opens the system "Save to…" dialog (Downloads, Drive, …)
+    // and writes the file via the OS. On desktop it returns the chosen path.
+    result = await FilePicker.platform.saveFile(
+      dialogTitle: 'Save backup',
+      fileName: suggestedName,
+      bytes: bytes,
+    );
+  } on Exception catch (e) {
+    toast('Could not open the save dialog: $e');
+    return;
   }
-  path ??= '${(await getApplicationDocumentsDirectory()).path}/$suggestedName';
-  await File(path).writeAsString(content);
-  toast('Saved to $path');
+  if (result == null) return; // user cancelled
+  // Desktop returns a path but does not write the file; mobile already wrote it.
+  if (!kIsWeb && (Platform.isWindows || Platform.isMacOS || Platform.isLinux)) {
+    await File(result).writeAsBytes(bytes);
+    toast('Saved to $result');
+  } else {
+    toast('Saved');
+  }
 }
 
 Future<void> _exportEncrypted(BuildContext context, BuildContext sheet, void Function(String) toast) async {
