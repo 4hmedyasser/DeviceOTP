@@ -87,28 +87,28 @@ jobs:
           name: deviceotp-windows
           path: app/build/windows/x64/runner/Release/deviceotp-windows-x64.zip
 
-  macos:
-    needs: test
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: subosito/flutter-action@v2
-        with: { flutter-version: '3.27.4', channel: stable }
-      - name: Build macOS
-        working-directory: app
-        run: |
-          flutter pub get
-          flutter build macos --release
-      - name: Package
-        working-directory: app/build/macos/Build/Products/Release
-        run: zip -r -y deviceotp-macos.zip deviceotp.app
-      - uses: actions/upload-artifact@v7
-        with:
-          name: deviceotp-macos
-          path: app/build/macos/Build/Products/Release/deviceotp-macos.zip
+#  macos:
+#    needs: test
+#    runs-on: macos-latest
+#    steps:
+#      - uses: actions/checkout@v7
+#      - uses: subosito/flutter-action@v2
+#        with: { flutter-version: '3.27.4', channel: stable }
+#      - name: Build macOS
+#        working-directory: app
+#        run: |
+#          flutter pub get
+#          flutter build macos --release
+#      - name: Package
+#        working-directory: app/build/macos/Build/Products/Release
+#        run: zip -r -y deviceotp-macos.zip deviceotp.app
+#      - uses: actions/upload-artifact@v7
+#        with:
+#          name: deviceotp-macos
+#          path: app/build/macos/Build/Products/Release/deviceotp-macos.zip
 
   release:
-    needs: [android, linux, windows, macos]
+    needs: [android, linux, windows] #, macos]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
